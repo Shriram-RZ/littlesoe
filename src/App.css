@@ -2345,3 +2345,248 @@
     padding: 24px 20px;
   }
 }
+
+/* =========================================================
+   Peacock preloader, spinner & media shimmer
+   ========================================================= */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 38%, #ffffff 0%, var(--cream) 55%, var(--cream-dark) 100%);
+  opacity: 1;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.preloader.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.preloader__mark {
+  width: 150px;
+  height: 158px;
+}
+
+.preloader__ring {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 196px;
+  height: 196px;
+  margin-left: -98px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--gold-500);
+  border-right-color: rgba(201, 162, 75, 0.35);
+  animation: ls-spin 1.5s linear infinite;
+}
+
+.preloader__word {
+  margin-top: 18px;
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 600;
+  color: var(--emerald-800);
+  letter-spacing: 0.01em;
+  opacity: 0;
+  animation: ls-rise 0.7s ease forwards;
+  animation-delay: 1s;
+}
+
+.preloader__sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+  margin-top: 2px;
+  opacity: 0;
+  animation: ls-rise 0.7s ease forwards;
+  animation-delay: 1.15s;
+}
+
+.preloader__bar {
+  margin-top: 22px;
+  width: 168px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(19, 92, 77, 0.14);
+  overflow: hidden;
+}
+
+.preloader__bar span {
+  display: block;
+  height: 100%;
+  width: 40%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--emerald-600), var(--gold-500));
+  animation: ls-load 1.9s ease-in-out forwards;
+}
+
+/* Peacock feather + body animations */
+.peacock__feather {
+  animation: ls-feather-grow 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+.peacock__body {
+  transform-origin: 100px 150px;
+  transform-box: view-box;
+  animation: ls-body-in 0.7s ease both;
+  animation-delay: 0.86s;
+}
+
+@keyframes ls-feather-grow {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ls-body-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ls-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ls-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ls-load {
+  0% {
+    width: 8%;
+    transform: translateX(-10%);
+  }
+  60% {
+    width: 70%;
+  }
+  100% {
+    width: 100%;
+    transform: translateX(0);
+  }
+}
+
+/* Reusable inline spinner (looping) */
+.spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 30px;
+}
+
+.spinner .peacock--spin {
+  width: 72px;
+  height: 76px;
+  animation: ls-float 2.4s ease-in-out infinite;
+}
+
+.peacock--spin .peacock__feather {
+  animation: ls-feather-pulse 1.5s ease-in-out infinite;
+}
+
+.peacock--spin .peacock__body {
+  animation: none;
+}
+
+.spinner__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--emerald-700);
+}
+
+@keyframes ls-feather-pulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ls-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Media shimmer while images load */
+.media--loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  background-size: 220% 100%;
+  animation: ls-shimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes ls-shimmer {
+  from {
+    background-position: 160% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peacock__feather,
+  .peacock__body,
+  .preloader__ring,
+  .preloader__bar span,
+  .media--loading::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
